@@ -1,0 +1,37 @@
+# Objetivo: Automatizar el ciclo de vida (compilar y probar)
+name: CI Agenda de Tareas
+
+# Paso 2.3: Definir el evento "push" para activación automática
+on:
+  push:
+    branches: [ main, master ]
+
+# Paso 4: Personalización con Variable de entorno
+env:
+  USER_NAME: "Roberto Beltran"
+
+jobs:
+  # Paso 3: Definición de tareas técnicas (Jobs)
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      # Configuración del entorno: Instalar el JDK
+      - name: Configurar Java Development Kit (JDK)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          # Paso 6: Optimización mediante uso de caché
+          cache: 'maven'
+
+      # Registro (log) personalizado con la variable de entorno
+      - name: Log de inicio
+        run: echo "Iniciando pruebas de la agenda de ${{ env.USER_NAME }}"
+
+      # Compilación y prueba del proyecto
+      - name: Compilar y ejecutar pruebas unitarias
+        run: mvn test
